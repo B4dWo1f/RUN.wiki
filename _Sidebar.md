@@ -1,5 +1,5 @@
 - [Home](https://github.com/B4dWo1f/RUN/wiki)
-- [WRF-installation](https://github.com/B4dWo1f/RUN/wiki/WRF-installation)
+- [RUN-installation](https://github.com/B4dWo1f/RUN/wiki/RUN-installation)
 - [Domain-Creation](https://github.com/B4dWo1f/RUN/wiki/Domain-Creation)
 - [Post-Processing](https://github.com/B4dWo1f/RUN/wiki/Post-Processing)
   - [Plots](https://github.com/B4dWo1f/RUN/wiki/Plots)
