@@ -1,0 +1,1 @@
+We use the WRF Domain Wizard, available [here](https://esrl.noaa.gov/gsd/wrfportal/DomainWizard.html)
