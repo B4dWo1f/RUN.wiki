@@ -5,8 +5,9 @@ Dependencies to read the WRF output files
 Let us store the data in the following directory structure:
 ```console
 /storage   # (this is the secondary HDD)
-├── OUT1   # [possibly several output folders?]
-└── OUT
+├── DOMAIN1   # folders storing the wrfout* files
+├── DOMAIN    # for each (master-)domain
+└── PLOTS
     ├── d01  # 1 folder per domain in WRF
     ├── d02  #
     └── d03  #
