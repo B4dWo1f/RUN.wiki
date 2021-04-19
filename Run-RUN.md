@@ -60,6 +60,9 @@ In this case, the last GFS data would have been calculated at 12:00UTC, so the f
 and the corresponding data file: `gfs.t12z.pbgrib2.f021` since there are 21 hours since the time of the GFS calculation (12/04/2021-12:00) and the forecast (13/4/2021-09:00) hay 21 horas.
 > Actually there are some delays so probably these times are not accurate, but it showcases the idea.
 
+### A note on the scheduling
+The code in `download_gfs_data.py` will look for the last batch containing al the data requested via the `start_date` - `end_date` variables in the `config.ini` file.
+
 ## WRF Run
 Black box dark magic divided in 5 smaller black boxes. All full of dark magic
 1. geogrid
