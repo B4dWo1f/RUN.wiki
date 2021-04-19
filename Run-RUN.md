@@ -8,7 +8,7 @@ The Folder structure
  │   └── run
  ├── WPS
  ├── dataGFS
- └── RASP
+ └── RUN
 ```
 
 Our wrapper for the WRF model comprises several steps:
@@ -23,24 +23,22 @@ Our wrapper for the WRF model comprises several steps:
 4. Post-Processing
 
 ## Edit input. Time and domain to calculate
-(To be fixed!) At this point we need to edit two files: `$FOLDER/RASP/config.ini` and `$FOLDER/RASP/run_rasp.sh`
+All the parameters for each run are controlled from `$FOLDER/RUN/config.ini`
 ### config.ini
-There is a lot of ~~shit~~ obsolete garbage in this file, which I'll clean up eventually. For now we need to pay attention only to these varaibles:
+There is a lot of ~~shit~~ obsolete ~~garbage~~ entries in this file, which I'll clean up eventually. For now we need to pay attention only to these varaibles:
 ```python
-FOLDER: /home/aeolus/METEO
 start_date = dd/mm/YYYY-HH:MM   # Local time
 end_date = dd/mm/YYYY-HH:MM     # Local time
-domain_folder = ${FOLDER}/Domains/Spain1km
-domains = 1,2   # list of domains to calculate, maybe ignored for now?  set it, just in case
+daily_hours = 8,20   # Mask of hours to calculate, regardless of start-end_dates
+                     # useful, for instance, to calculate only during day-light time
+FOLDER: ~/METEO    # Root folder installation of WRF, WPS and RUN
+DOMAIN: mydomain   # Name of the domain
+domain_folder = ${FOLDER}/Domains/mydomain
+domains = 1,2   # list of nested domains to calculate, maybe ignored for now?  set it, just in case
 GFS_data_folder = ${FOLDER}/dataGFS
+output_folder = /storage/WRFOUT/${DOMAIN}
 ```
 * It is important that the folders do not end in `/` (maybe I've fixed this already?)
-
-### run_rasp.sh
-```console
-DOMAIN=${FOLDER}/Domains/my-region
-```
-* Here it is important that the folder does not end in `/`
 
 ## Download GFS data
 There are (at least) 3 ways to access the GFS data
@@ -63,11 +61,19 @@ and the corresponding data file: `gfs.t12z.pbgrib2.f021` since there are 21 hour
 > Actually there are some delays so probably these times are not accurate, but it showcases the idea.
 
 ## WRF Run
-Black box dark magic
+Black box dark magic divided in 5 smaller black boxes. All full of dark magic
+1. geogrid
+1. ungrib
+1. metgrid
+1. real
+1. wrf
+
+The explanations can be found here: https://www2.mmm.ucar.edu/wrf/users/docs/user_guide_v4/v4.0/contents.html
+
 
 ## Post-Processing
 For now everything is messy and chaotic, I hope in the next "days" I'll go cleaning up the codes, expanding and fixing the codes.
-At this poing `post_process.py` will read the data from a `wrfout` file, and generates a number of images corresponding to each of the properties we study.
+At this poing `post_process.py` will read the data from a `wrfout` file, and generate a number of images corresponding to each of the properties we study.
 ```console
-myuser@mycomputer:~$ python post_process.py wrfout_dXX_YYYY-MM-DD_HH:MM:SS
+myuser@mycomputer:~$ python post_process.py /path/to/WRFOUTs/wrfout_dXX_YYYY-MM-DD_HH:MM:SS
 ```
