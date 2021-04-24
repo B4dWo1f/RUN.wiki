@@ -61,7 +61,8 @@ and the corresponding data file: `gfs.t12z.pbgrib2.f021` since there are 21 hour
 > Actually there are some delays so probably these times are not accurate, but it showcases the idea.
 
 ### A note on the scheduling
-The code in `download_gfs_data.py` will look for the last batch containing al the data requested via the `start_date` - `end_date` variables in the `config.ini` file.
+The code in `download_gfs_data.py` will look for the last batch containing all the data requested via the `start_date` - `end_date` variables in the `config.ini` file. If the data is requested before the GFS files are available, then the the program will default to the previous batch.
+
 
 ## WRF Run
 Black box dark magic divided in 5 smaller black boxes. All full of dark magic
