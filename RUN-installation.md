@@ -10,8 +10,8 @@ First, I think it is helpful to have a mental map of the whole process from the 
 4. Post-process the data, calculating derived quantities that the WRF model does not provide directly
 5. Plot the results
 
-This repo provides a way to automate the relevant steps and get a regional weather forecast.
-*Note: if your internet connection is not great you can start download some big files that you'll need [later on](#Download-Mandatory-data)
+This repo provides a way to automate the relevant steps and get a regional weather forecast.  
+*Note: if your internet connection is not great you can start downloading some big files that you'll need [later on](#Download-Mandatory-data)
 
 # WRF installation
 The installation of the WRF model from souce can be a bit overwhelming at first glance, but it's actually quite simple. So worry not! We'll try to walk you through it (eventually, this is a work in progress wiki).
