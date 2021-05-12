@@ -1,6 +1,6 @@
 This repo is an adaptation of a RASP system. These kind of systems, developed by Dr. John W. Glendening [DrJack](http://www.drjack.info), are wrapper around the [WRF model](https://www2.mmm.ucar.edu/wrf/users/) and include the setup for the input data, the WRF run and the post-processing of the output (which is anything but negligible!).
 
-First, I think it is helpful to have a mental map of the whole process from the date collected by satellites and weather stations to our final regional prediction.
+First, I think it is helpful to have a mental map of the whole process from the data collected by satellites and weather stations to our final regional prediction.
 <!-- An image here would be nice -->
 1. Real world data is collected
 2. The data is fed to the [GFS Model](https://www.ncdc.noaa.gov/data-access/model-data/model-datasets/global-forcast-system-gfs) which produces a forecast for the next 16 days. This forecast has a spatial resolution of ~28km and it is served every 6 hours
