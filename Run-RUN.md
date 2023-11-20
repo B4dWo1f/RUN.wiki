@@ -65,7 +65,7 @@ The code in `download_gfs_data.py` will look for the last batch containing all t
 
 
 ## WRF Run
-Black box dark magic divided in 5 smaller black boxes. All full of dark magic
+Black box dark magic divided in 5 smaller black boxes. All of them full of dark magic:
 1. geogrid
 1. ungrib
 1. metgrid
@@ -82,3 +82,5 @@ At this point `post_process.py` will read the data from a `wrfout` file, and gen
 myuser@mycomputer:~$ python post_process.py /path/to/WRFOUTs/wrfout_dXX_YYYY-MM-DD_HH:MM:SS
 ```
 These images have no margins and they are all created with the same geographical extent, so they can be stacked one on top of each other as desired.
+
+UPDATE: go check out the codes in https://github.com/B4dWo1f/RUNplots
