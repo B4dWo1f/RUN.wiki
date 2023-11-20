@@ -57,7 +57,7 @@ In this case, the last GFS data would have been calculated at 12:00UTC, so the f
 ```
 /pub/data/nccf/com/gfs/prod/gfs.20210412/12/atmos/
 ```
-and the corresponding data file: `gfs.t12z.pbgrib2.f021` since there are 21 hours since the time of the GFS calculation (12/04/2021-12:00) and the forecast (13/4/2021-09:00) hay 21 horas.
+and the corresponding data file: `gfs.t12z.pbgrib2.f021` since there are 21 hours since the time of the GFS calculation (12/04/2021-12:00) and the forecast (13/4/2021-09:00).
 > Actually there are some delays so probably these times are not accurate, but it showcases the idea.
 
 ### A note on the scheduling
